@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Worth</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#6d28d9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Worth">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="prev" aria-label="Anterior">‹</button>
+  <button id="label"></button>
+  <button id="next" aria-label="Próximo">›</button>
+</header>
+<main id="main"></main>
+<button id="fab" aria-label="Novo lançamento">+</button>
+<nav id="tabs">
+  <button data-v="day">Dia</button>
+  <button data-v="month">Mês</button>
+  <button data-v="year">Ano</button>
+  <button data-v="cards">Cartões</button>
+</nav>
+
+<div id="sheet" class="hidden">
+  <div class="backdrop"></div>
+  <div class="panel">
+    <h2 id="sheetTitle">Novo lançamento</h2>
+    <div class="seg" id="typeSeg">
+      <button data-t="out" class="on">Despesa</button>
+      <button data-t="in">Receita</button>
+    </div>
+    <input id="desc" list="descs" placeholder="Descrição (ex: Salário, Aluguel)" autocomplete="off">
+    <datalist id="descs"></datalist>
+    <div class="row">
+      <input id="amount" type="number" inputmode="decimal" step="0.01" placeholder="Valor">
+      <input id="date" type="date">
+    </div>
+    <button type="button" class="check" id="paidBtn"><span class="box"></span><span id="paidLabel">Já paguei</span></button>
+    <div class="row" id="repeatRow">
+      <select id="repeat">
+        <option value="0">Não repetir</option>
+        <option value="1">Repetir todo mês</option>
+      </select>
+      <input id="times" type="number" inputmode="numeric" min="2" max="60" value="12" placeholder="Meses">
+    </div>
+    <div class="row actions">
+      <button id="save" class="primary">Salvar</button>
+    </div>
+    <div class="row actions" id="editActions">
+      <button id="dup">Duplicar</button>
+      <button id="del" class="danger">Excluir</button>
+    </div>
+    <button id="cancel" class="link">Cancelar</button>
+  </div>
+</div>
+<div id="cardSheet" class="hidden"><div class="backdrop"></div><div class="panel">
+  <h2 id="cardTitle">Novo cartão</h2>
+  <input id="cName" placeholder="Nome do cartão (ex: Nubank)">
+  <div class="row"><input id="cClose" type="number" inputmode="numeric" min="1" max="31" placeholder="Dia do fechamento"><input id="cDue" type="number" inputmode="numeric" min="1" max="31" placeholder="Dia do vencimento"></div>
+  <div class="row actions"><button id="cSave" class="primary">Salvar</button></div>
+  <div class="row actions" id="cDelRow"><button id="cDel" class="danger">Excluir cartão</button></div>
+  <button class="link" data-closep>Cancelar</button>
+</div></div>
+<div id="buySheet" class="hidden"><div class="backdrop"></div><div class="panel">
+  <h2 id="buyTitle">Compra no cartão</h2>
+  <select id="bCard"></select>
+  <input id="bDesc" placeholder="Descrição (ex: Tênis)" autocomplete="off">
+  <div class="row"><input id="bTotal" type="number" inputmode="decimal" step="0.01" placeholder="Valor total"><input id="bDate" type="date"></div>
+  <select id="bN"></select>
+  <div class="row actions"><button id="bSave" class="primary">Salvar</button></div>
+  <button class="link" data-closep>Cancelar</button>
+</div></div>
+<div id="settings" class="hidden">
+  <div class="backdrop"></div>
+  <div class="panel">
+    <h2>Configurações</h2>
+    <button type="button" class="setrow" id="themeBtn"><span>Modo noturno</span><span class="sw" id="sw"></span></button>
+    <button id="closeSet" class="link">Fechar</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
